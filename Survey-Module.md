@@ -61,6 +61,8 @@ Example: show:personal-info, hide:surname|show:firstname
     </question>
 </survey>
 ```
+
+# Dataflow Diagrams
 ![Dataflow Survey Module init](https://user-images.githubusercontent.com/16277477/176201333-1fa7de40-81c5-4193-aa4f-3acbfe3a5828.png)
 ![Dataflow Survey Module submit](https://user-images.githubusercontent.com/16277477/176201317-9d44412e-1789-406a-8538-86fad6f54274.png)
 
