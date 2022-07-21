@@ -1,6 +1,6 @@
 Module to give feedback to the user about the result of any operations. Can display alerts and toasts. `sweetalert` is used to display alerts, toasts are implemented via bootstrap alerts.
 
-**Use:**
+**Usage:**
 ```javascript
 stubegru.modules.alerts.alert({
                 title: "Title"
