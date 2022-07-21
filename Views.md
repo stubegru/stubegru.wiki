@@ -13,7 +13,7 @@ The special thing about that view files is that stubegru modules can be included
 <stubegruModule data-name="MODULE_NAME"></stubegruModule>
 ````
 
-The modules are **not** loaded in the order in which they are included. The order is optimized by [the module scheduler](Module-dependencies).   
+The modules are **not** loaded in the order in which they are included. The order is optimized by [the module scheduler](Modules).   
 
 #### Set attributes
 You can also use `<stubegruAttributes>` in the view files to declare some view specific attributes such as the page's title:
