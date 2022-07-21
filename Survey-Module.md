@@ -1,7 +1,7 @@
 # Summary
-Module for creating survey like questionnaires. Can not be used as standalone module, since it must be used with another module caring about the questionnaire container and the controls (Submit button, reset button...)
+Module for creating survey like questionnaires. Can not be used as standalone module, since it must be used with another "parent module" caring about the questionnaire container and the controls (Submit button, reset button...)
 
-For an **example usage** with the monitoring module as "parent module" see ???
+For an **example usage** see the [monitoring module](Monitoring-Module)
 
 # Usage
 ## Question Syntax in Database
