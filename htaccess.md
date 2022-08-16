@@ -41,9 +41,9 @@ SetEnv MAIL_METHOD "phpmail"
 # SMTP settings (only neccessary if sending mails via SMTP)
 # Hint: For easy SMTP testing create a free dummy account at: https://ethereal.email/create
 SetEnv MAIL_METHOD "phpmail"
-SetEnv SMTP_HOST = "your.smtp.server"
-SetEnv SMTP_USERNAME = "username"
-SetEnv SMTP_PASSWORD = "s3cr3t"
-SetEnv SMTP_SECURE = "tls"
-SetEnv SMTP_PORT = 587
+SetEnv SMTP_HOST "your.smtp.server"
+SetEnv SMTP_USERNAME "username"
+SetEnv SMTP_PASSWORD "s3cr3t"
+SetEnv SMTP_SECURE "tls"
+SetEnv SMTP_PORT "587"
 ```
