@@ -1,0 +1,40 @@
+The `.htaccess` file is the main configuration file containing environment variables for the entire stubegru application.
+
+```env
+# Configuration for the mySQL database connection
+SetEnv BASE_URL "https://localhost"
+SetEnv BASE_PATH "/home/user1/html"
+SetEnv DB_SERVER "localhost"
+SetEnv DB_USER "user123"
+SetEnv DB_PASSWORD "s3cr3t"
+SetEnv DB_NAME "DBNAME"
+
+# App-Id is used to clearly identify this stubegru installation (e.g. used for seission management)
+SetEnv APPLICATION_ID "stubegru-test-environment"
+
+# Human readable name of the application (e.g. used as sender in emails)
+SetEnv APPLICATION_NAME "Stubegru Test"
+
+# Contact mail adress of the institution (e.g. used as 'from' in emails)
+SetEnv INSTITUTION_MAIL_ADDRESS "StuBeGru <stubegru@example.com>"
+
+# Name of your institution (e.g. used in Mails)
+SetEnv INSTITUTION_NAME "Stubegru Company"
+
+# Mail postfix. This string will be prepend to every mail sent by stubegruMail() function. You can use HTML here.
+SetEnv INSTITUTION_MAIL_POSTFIX "Company Name<br>Company Address"
+
+# Admin mail adress. Will be used for technical error mails
+SetEnv ADMIN_MAIL "admin@example.com"
+
+# Id of the evaluation survey in 'survey_survey' table.
+SetEnv EVALUATION_SURVEY_ID "1"
+
+# Logo of your institution/application. Will be used as favicon or on login screen
+SetEnv LOGO "/assets/images/favicon.png"
+
+# Define how mails sent by stubegruMail() function are handled
+# "phpmail"   : Use PHP's classic mail() function (not recommended but easy)
+# "smtp"      : Use an external smtp server. Make sure to specify SMTP settings (recommended)
+SetEnv MAIL_METHOD "phpmail"
+```
