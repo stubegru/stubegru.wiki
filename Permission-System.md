@@ -1,4 +1,19 @@
-Stubegru supports an extensive authorization system. New permissions or permission levels can be created directly in the database in the table `Rechte (id, description)`. There is no interface in the frontend for this (yet).
+Stubegru supports an extensive authorization system. New permissions or permission levels can be created directly in the database in the table `Rechte (id, description)`. There is no interface in the frontend for this (yet).   
+Admins can configure which user accounts are assigned which permissions via the user management.
+
+## Default Permissions
+Stubegru uses some default permissions to handle access to some content/workflows. Depending on which modules are used in your installation, some or all of these default permissions should be created. If you run the script `demo_init.sql` during the installation, the default permissions will be created automatically.
+
+The following default permissions are used by Stubegru
+
+| Id           | Description                                                                                               |
+|--------------|-----------------------------------------------------------------------------------------------------------|
+| admin        | Administrative Aufgaben: Nutzerverwaltung, Quicklinks editieren                                           |
+| beratung     | Beratungsaufgaben: Beratungstermine anlegen, Monitorin/Evaluation Download, Tagesaktuelle Infos bearbeite |
+| monitoring   | Berechtigung um das Monitoring zu benutzen                                                                |
+| wiki_autor   | Erlaubnis um Wiki Artikel zu bearbeiten, zu erstellen und zu löschen.                                     |
+| telefonnotiz | Jede Person mit dieser Berechtigung wird in der Liste der Empfänger für Telefonnotizen angezeigt          |
+
 
 ## Backend
 
