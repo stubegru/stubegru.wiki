@@ -45,4 +45,9 @@ SetEnv SMTP_USERNAME "username"
 SetEnv SMTP_PASSWORD "s3cr3t"
 SetEnv SMTP_SECURE "tls"
 SetEnv SMTP_PORT "587"
+
+# Development mode, set to 1 to enable
+# ATTENTION: never use dev mode in productive environments!!!
+# Enables some debugging and testing features e.g. accessing cronjobs from browser
+SetEnv DEV_MODE 0
 ```
