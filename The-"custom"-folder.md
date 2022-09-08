@@ -10,7 +10,7 @@ There is the possibility for [each view](https://github.com/stubegru/stubegru/wi
 
 For some modules it is possible or necessary to create specific templates in the `custom` folder:
 - [Monitoring Template](https://github.com/stubegru/stubegru/wiki/Monitoring-Module)
-- Evaluation Templates
+- [Evaluation Templates](https://github.com/stubegru/stubegru/wiki/Evaluation-Module)
 
 ## config.json
 
