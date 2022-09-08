@@ -1,0 +1,26 @@
+Some modules require configurations or templates that have to be adapted differently for each institution or for each installation. For this purpose, there is a folder named `custom` in the project root.
+
+Here various files can be created to individualize the installation:
+
+## Custom views
+
+There is the possibility for [each view](https://github.com/stubegru/stubegru/wiki/Views) (see folder `views`) to create a modified variant. The best way to do this is to copy the original view and place the copy in the `custom` folder. Here you can change [modules](https://github.com/stubegru/stubegru/wiki/Modules) or static information as HTML code. If there is a modified view in the custom folder, stubegru always loads this modified view and ignores the default view.
+
+## Templates
+
+For some modules it is possible or necessary to create specific templates in the `custom` folder:
+- [Monitoring Template](https://github.com/stubegru/stubegru/wiki/Monitoring-Module)
+- Evaluation Templates
+
+## config.json
+
+In the `config.json` file further specific settings can be made. 
+> **Note:** All server specific settings should be set in the `.htaccess` file.
+
+```json
+{
+    "cronjob": [
+        "special_script_to_run_every_day.php" //Relative to custom/ path
+    ]
+}
+```
