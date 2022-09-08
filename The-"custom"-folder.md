@@ -1,10 +1,10 @@
-Some modules require configurations or templates that have to be adapted differently for each institution or for each installation. For this purpose, there is a folder named `custom` in the project root.
+Some modules require configurations or templates that have to be adapted differently for each institution or for each installation. For this purpose, there is a folder named `custom` in the project root. If this folder is not allready there, you can just create it.
 
 Here various files can be created to individualize the installation:
 
 ## Custom views
 
-There is the possibility for [each view](https://github.com/stubegru/stubegru/wiki/Views) (see folder `views`) to create a modified variant. The best way to do this is to copy the original view and place the copy in the `custom` folder. Here you can change [modules](https://github.com/stubegru/stubegru/wiki/Modules) or static information as HTML code. If there is a modified view in the custom folder, stubegru always loads this modified view and ignores the default view.
+There is the possibility for [each view](https://github.com/stubegru/stubegru/wiki/Views) (see folder `views`) to create a modified variant. The best way to do this is to copy the original view and place the copy at `custom/views` (create folder if not allready done). Here you can change [modules](https://github.com/stubegru/stubegru/wiki/Modules) or static information as HTML code. If there is a modified view in the custom folder, stubegru always loads this modified view and ignores the default view.
 
 ## Templates
 
