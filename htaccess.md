@@ -36,6 +36,7 @@ SetEnv LOGO "/assets/images/favicon.png"
 # Define how mails sent by stubegruMail() function are handled
 # "phpmail"   : Use PHP's classic mail() function (not recommended but easy)
 # "smtp"      : Use an external smtp server. Make sure to specify SMTP settings (recommended)
+# "nomail"    : Never send mails (usefull for demo instances)
 SetEnv MAIL_METHOD "phpmail"
 
 # SMTP settings (only neccessary if sending mails via SMTP)
