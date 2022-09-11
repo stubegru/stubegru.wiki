@@ -17,10 +17,18 @@ For some modules it is possible or necessary to create specific templates in the
 In the `config.json` file further specific settings can be made. 
 > **Note:** All server specific settings should be set in the `.htaccess` file.
 
-```json
+```javascript
 {
+    //Cronjobs triggered by stubegru's cronjobhandler additionally to the cronjobs registered by the modules
     "cronjob": [
         "special_script_to_run_every_day.php" //Relative to custom/ path
-    ]
+    ],
+
+    //Assignment of the standard mail templates to the contact channels. If a room is selected, the mail template with the TemplateId assigned here is selected by default.
+    "roomTemplateAssignment": {
+        "personally": 1,
+        "phone": 2,
+        "webmeeting": 3
+    }
 }
 ```
