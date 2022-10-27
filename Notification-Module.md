@@ -1,4 +1,3 @@
-**Notification System**
 The notification module provides an interface for triggering notifications from PHP backend scripts. Notifications can be displayed in the menubar as online notification or sent to the user via mail.
 
 ## Emitters and types
