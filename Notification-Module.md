@@ -25,7 +25,10 @@ Send a notification from a backend script
 require_once "$BASE_PATH/modules/notifications/notification_system.php";
 $notificationText = "This is your new notification content";
 newNotification("DAILY_NEWS", $newsId, "Your cool title", $notificationText, $own_id, "UPDATE");
+````
 
+Definition of the `newNotification` function:
+````php
 /**
  * Create a new global notification and deliver to all subscribers via mail or online notification
  * @param $emitterChannel Channel this notification is emitted to. Relations in `notification_emitter` table assign notification types to each channel
