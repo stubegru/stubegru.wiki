@@ -6,6 +6,11 @@ Stubegru provides a two layered authorization system. Scripts or elements can re
 New permissions can be created directly in the database in the table `permissions`. There is no interface in the frontend for creating or deleting permissions.  
 To configure which user accounts are assigned which permissions use stubegrus user management. There are generated toggles for each permission, defined in the table `permissions` automatically.
 
+### Reserved Keywords
+The permissions `user` and `anybody` are built in permission levels and should never be used as permission ids for custom permissions.
+- **anybody** - A request that requires the built in permission `anybody` is **granted in any case**. Even if the user is not logged in.
+- **user** - A request that requires the built in permission `user` is **granted if the user is logged in**, regardless of any other permissions.
+
 ## Permission Requests
 PermissionRequests are requested by backend scripts or used to display certain HTML elements for certain users. A permissionRequest consists only of its name and can be hardcoded in the corresponding script. The assignment, which permissions a user needs to fulfill such a permissionRequest, is created in the table `permission_requests`. There, at least one entry with an assigned permission should be created for each permissionRequest used.
 
@@ -13,8 +18,14 @@ PermissionRequests are requested by backend scripts or used to display certain H
 
 If multiple permissions are required to fulfill a permissionRequest, multiple rows with the same permissionRequest can be created in the `permission_requests` table. A user must then fulfill **all** of these permissions in order to fulfill the permissionRequest.
 
+> ℹ️ The [permission keywords](#reserved-keywords) `anybody` or `user` can be used to resolve a permissionRequest for any (any logged in) user.
+
 ## Default Values
 If you run the script `demo_init.sql` during the installation, some default permissions and permissionRequests will be created automatically.
+
+### Default permissions per user group
+
+Predefined roles can be created using the roles and role_presets tables. Each user account is assigned to a role. When a new user account is created, the permissions are set according to the configured role values. The permissions for each user can be configured individually afterwards.
 
 
 # Use permissons in your module
@@ -79,7 +90,3 @@ The PERMISSION_REQUEST_NAME must be replaced with the name of the corresponding 
 ```
 
 After loading all modules the asynchronous function `stubegru.modules.userUtils.updateAdminElements()` is called automatically to hide/show theese elements. If elements are reloaded asynchronously, the function should be called again manually after the elements are fully loaded.
-
-## Default permissions per user group
-
-Predefined roles can be created using the roles and role_presets tables. Each user account is assigned to a role. When a new user account is created, the permissions are set according to the configured role values. The permissions for each user can be configured individually afterwards.
