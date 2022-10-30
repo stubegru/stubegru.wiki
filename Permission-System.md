@@ -20,9 +20,8 @@ If you run the script `demo_init.sql` during the installation, some default perm
 # Use permissons in your module
 
 ## Backend
-
 ### Manually in PHP
-To execute a function or script only if the currently logged in person has a certain permission, the function `permission_required($permission)` included via `connect.php` is used. If the logged in Person has the permission, the script will continue to run normally. If not, the execution will be aborted and the following data will be returned:
+To execute a function or script only if the currently logged in person fullfills a certain permissionRequest, the function `permissionRequest($permReq)` included via `auth_and_database.php` is used. If the logged in Person fullfills all permissions required by this permissionRqeuest, the script will continue to run normally. If not, the execution will be aborted with a 401 status and will return something like this:
 
 ```json
 {
@@ -36,26 +35,24 @@ To execute a function or script only if the currently logged in person has a cer
 A secure permission check in the frontend is not really implementable, because all javascript checks could be bypassed by manipulating the code or calling it directly via the developer tools. So a **secure check** for the necessary permissions should **always happen in the backend**.
 
 ### Manually in Javascript
-Nevertheless, permissions can also be checked in the frontend. The **asynchronous** function `stubegru.modules.userUtils.getUserInfo(userId)` can be used for this purpose. The return object contains the `permissions` property, which contains a list of all permissions for this user:
+Nevertheless, permissions can also be checked in the frontend. When initializing the **user_utils** module, the property `stubegru.modules.userUtils.permissionRequests` will be set to an array containing all permissionRequests:
 
 ```json
-{
-   "permissions":[
-      {
-         "id":"delete",
-         "description":"permission to delete records"
-      },
-      {
-         "id":"user_management",
-         "description":"modify user data"
-      }
-   ]
-}
+[
+    {
+        "name": "ABSENCE_READ",
+        "access": true
+    },
+    {
+        "name": "ABSENCE_WRITE",
+        "access": false
+    }
+]
 ```
 
 
 ### View access
-Access for displaying a view can be configured via [**stubegruAttributes**](https://github.com/ZSB-HSB/studiservice-hsb/issues/4) in the according view.
+Access for displaying a view can be configured by a `stubgegruAttribute` in the according view.
 
 ````html
 <!-- Access for anybody (no login required) -->
@@ -64,8 +61,8 @@ Access for displaying a view can be configured via [**stubegruAttributes**](http
 <!-- Access for any logged in user (no permission required) -->
 <stubegruAttribute hidden data-name="access" data-value="user"></stubegruAttribute>
 
-<!-- Access for any user with permission "admin" -->
-<stubegruAttribute hidden data-name="access" data-value="admin"></stubegruAttribute>
+<!-- Access for any user that fullfills permissionRqeuest "ABSENCE_WRITE" -->
+<stubegruAttribute hidden data-name="access" data-value="ABSENCE_WRITE"></stubegruAttribute>
 ````
 
 
