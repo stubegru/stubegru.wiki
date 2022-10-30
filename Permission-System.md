@@ -53,6 +53,7 @@ Nevertheless, permissions can also be checked in the frontend. When initializing
 
 ### View access
 Access for displaying a view can be configured by a `stubgegruAttribute` in the according view.
+> Make sure to use permissionRequests here (not permissions) or the keywords `user` or `anybody`
 
 ````html
 <!-- Access for anybody (no login required) -->
@@ -61,24 +62,24 @@ Access for displaying a view can be configured by a `stubgegruAttribute` in the 
 <!-- Access for any logged in user (no permission required) -->
 <stubegruAttribute hidden data-name="access" data-value="user"></stubegruAttribute>
 
-<!-- Access for any user that fullfills permissionRqeuest "ABSENCE_WRITE" -->
+<!-- Access for any user that fullfills permissionRequest "ABSENCE_WRITE" -->
 <stubegruAttribute hidden data-name="access" data-value="ABSENCE_WRITE"></stubegruAttribute>
 ````
 
 
 ### Show / Hide Elements
 
-To show elements for users with certain permissions, the CSS classes can be used according to the following scheme: `.permission-PERMISSION_ID .permission-required`.    
-The PERMISSION_ID must be replaced with the id of the corresponding permission. The class `.permission-required` should always be used additionally to initially hide these elements when loading the page.  
+To show elements for users with certain permissions, the CSS classes can be used according to the following scheme: `.permission-PERMISSION_REQUEST_NAME .permission-required`.    
+The PERMISSION_REQUEST_NAME must be replaced with the name of the corresponding permissionRequest. The class `.permission-required` should always be used additionally to initially hide these elements when loading the page.  
 
 ```html
-<button class="permission-calendar_owner permission-required">
-    Create calendar meeting 
+<button class="permission-ABSENCE_WRITE permission-required">
+    Create new Absence 
 </button>
 ```
 
-After loading all modules the asynchronous function `stubegru.modules.userUtils.updateAdminElements()` is called automatically. If elements are reloaded asynchronously, the function should be called again manually after the elements are fully loaded.
+After loading all modules the asynchronous function `stubegru.modules.userUtils.updateAdminElements()` is called automatically to hide/show theese elements. If elements are reloaded asynchronously, the function should be called again manually after the elements are fully loaded.
 
-### Default permissions per user group
+## Default permissions per user group
 
-Default user groups (admin,hiwi,berater...) are defined in the table `Rollen`. In this table there should exist a column for each permission called `permission_<permission_id>`. Setting this value to 1 for a specific user group (rows of this table) means that this user group has this permission by default when creating a new user of this user group. Later on permissions can be changed per user independent of it's user group.
+Predefined roles can be created using the roles and role_presets tables. Each user account is assigned to a role. When a new user account is created, the permissions are set according to the configured role values. The permissions for each user can be configured individually afterwards.
