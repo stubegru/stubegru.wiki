@@ -28,17 +28,24 @@ Generated Html:
 ```
 
 ### Input Types
-| **Input Type** | **Dsecription**                      | **Answer Options**           | **Action**                          | **Options Actions**                                |
-|----------------|--------------------------------------|------------------------------|-------------------------------------|----------------------------------------------------|
-| input:text     | Free text input                      | [optional] auto suggest list | triggered if the value changes      | -                                                  |
-| input:number   | Number input                         | [optional] auto suggest list | triggered if the value changes      | -                                                  |
-| input:*        | * input (see html input types)       | [optional] auto suggest list | triggered if the value changes      | -                                                  |
-| text           | Textarea for multiline text input    | -                            | triggered if the value changes      | -                                                  |
-| select         | Dropdown select                      | select options               | triggered if the value changes      | triggered if this option is selected               |
-| radio          | Radiobuttons (single select)         | radio options                | triggered if the value changes      | triggered if this option is selected               |
-| checkbox       | Checkboxes (multi select)            | checkbox options             | triggered if the value changes      | triggered if this option is selected or deselected |
-| toggle         | Toggle (single checkbox)             | -                            | triggered if the toggle is clicked  | -                                                  |
-| rating         | Rating with five gradations (radios) | -                            | triggered if any option is selected | -                                                  |
+| **Input Type** | **Description**                            | **Action triggers on**     | **Answer Options**           |
+|----------------|--------------------------------------------|----------------------------|------------------------------|
+| input:text     | Free text input                            | value changes              | [optional] auto suggest list |
+| input:number   | Number input                               | value changes              | [optional] auto suggest list |
+| input:*        | * input (see html input types)             | value changes              | [optional] auto suggest list |
+| text           | Textarea for multiline text input          | value changes              | -                            |
+| select         | Dropdown select                            | value changes              | select options               |
+| radio          | Radiobuttons (single select)               | value changes              | radio options                |
+| radio-inline   | same as `radio` but multiple items per row | value changes              | radio options                |
+| checkbox       | Checkboxes (multi select)                  | value changes              | checkbox options             |
+| toggle         | Toggle (single checkbox)                   | **toggle is clicked**      | -                            |
+| rating         | Rating with five gradations (radios)       | **any option is selected** | -                            |
+
+> ℹ️  **select:** option action triggers on selecting this option, option's text property is rendered as the option's title attribute
+
+> ℹ️  **radio and radio-inline:** option action triggers on selecting this option, option's text property is rendered as tooltip
+
+> ℹ️ **checkbox:** option action triggers on selecting and deselectiong this option, option's text property is rendered as tooltip
 
 ## Action Syntax
 ```txt
