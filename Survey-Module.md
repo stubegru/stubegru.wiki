@@ -34,10 +34,10 @@ Generated Html:
 | input:number   | Number input                               | value changes              | [optional] auto suggest list |
 | input:*        | * input (see html input types)             | value changes              | [optional] auto suggest list |
 | text           | Textarea for multiline text input          | value changes              | -                            |
-| select         | Dropdown select                            | value changes              | select options               |
-| radio          | Radiobuttons (single select)               | value changes              | radio options                |
-| radio-inline   | same as `radio` but multiple items per row | value changes              | radio options                |
-| checkbox       | Checkboxes (multi select)                  | value changes              | checkbox options             |
+| select         | Dropdown select                            | value changes              | select options ℹ️             |
+| radio          | Radiobuttons (single select)               | value changes              | radio options ℹ️              |
+| radio-inline   | same as `radio` but multiple items per row | value changes              | radio options   ℹ️            |
+| checkbox       | Checkboxes (multi select)                  | value changes              | checkbox options  ℹ️          |
 | toggle         | Toggle (single checkbox)                   | **toggle is clicked**      | -                            |
 | rating         | Rating with five gradations (radios)       | **any option is selected** | -                            |
 
