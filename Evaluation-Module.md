@@ -17,4 +17,8 @@ When evaluation mails are sent by [`send_feedback_mails.php`](https://github.com
 
 You should use the placeholder `{{evaluationLink}}` in your custom mail template, since this is replaced by the unique evaluation link when sending the mail.
 
+## Permission Requests
+
+When using the evaluation module you need to set the permissionRequests: `EVALUATION_READ` (to see download CSV Button in menu) and `EVALUATION_WRITE`
+
 
