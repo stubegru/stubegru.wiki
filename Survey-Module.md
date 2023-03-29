@@ -69,6 +69,12 @@ Example: show:personal-info, hide:surname|show:firstname
 </survey>
 ```
 
+# Authorization
+
+When creating a survey in the `survey_survey` table you have to set two auth options: `auth` and `adminAuth`. Use [**permissionReqeusts**](https://github.com/stubegru/stubegru/wiki/Permission-System#permission-requests) as values here.
+* **`auth`** defines the permissionRequest that is necessary to **submit data** (answer the survey)
+* **`adminAuth`** defines the permissionRequest that is necessary to **download all answers** as csv file
+
 # Dataflow Diagrams
 ![Dataflow Survey Module init](https://user-images.githubusercontent.com/16277477/176201333-1fa7de40-81c5-4193-aa4f-3acbfe3a5828.png)
 ![Dataflow Survey Module submit](https://user-images.githubusercontent.com/16277477/176201317-9d44412e-1789-406a-8538-86fad6f54274.png)
