@@ -52,3 +52,7 @@ Add modules as blocking dependencies.
 <stubegruModule data-name="survey"></stubegruModule>
 <stubegruModule data-name="monitoring" data-template-path="custom/monitoring_template.html"></stubegruModule>
  ```
+
+# Permission Requests
+
+When using the monitoring module you need to set the permissionRequests: `MONITORING_READ` (to see download CSV Button in the second level menu) and `MONITORING_WRITE` (to see the Monitoring button in the top level menu)
