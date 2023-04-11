@@ -46,6 +46,8 @@ SetEnv SMTP_HOST "your.smtp.server"
 SetEnv SMTP_AUTH 1 
 SetEnv SMTP_USERNAME "username"
 SetEnv SMTP_PASSWORD "s3cr3t"
+# "ssl" : SMTPS (implicit TLS normally on port 465)
+# "tls" : STARTTLS (explicit TLS normally on port 587)
 SetEnv SMTP_SECURE "tls"
 SetEnv SMTP_PORT "587"
 
