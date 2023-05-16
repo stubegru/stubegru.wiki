@@ -64,7 +64,7 @@ Nevertheless, permissions can also be checked in the frontend. When initializing
 
 ### View access
 Access for displaying a view can be configured by a `stubgegruAttribute` in the according view.
-> Make sure to use permissionRequests here (**not** permissions or the keywords `user` or `anybody`)
+> Make sure to use permissionRequests here (**not** permissions and **not** the keywords `user` or `anybody`)
 
 ````html
 <!-- Access for any user that fullfills permissionRequest "DEFAULT_VIEW_ACCESS" -->
