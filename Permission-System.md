@@ -72,7 +72,7 @@ Access for displaying a view can be configured by a `stubgegruAttribute` in the 
 ````
 
 ### Module access
-Access for loading and displaying a module can be configured by a `stubgegruAttribute` in the according view.
+Access for loading and displaying a module can be configured in the `stubgegruModule` tag in the according view.
 > Make sure to use permissionRequests here (**not** permissions and **not** the keywords `user` or `anybody`)
 
 ````html
