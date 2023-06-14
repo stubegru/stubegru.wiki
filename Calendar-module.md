@@ -43,6 +43,18 @@ The following [config values](https://github.com/stubegru/stubegru/wiki/The-%22c
 ```
 > this means when selecting a room with channel **personally**, the mailtemplate with id **1** is auto-selected in the mailtemplate dropdown
 
+## Custom Events
+The following custom-events can be configured to modify this module's behaviour:
+
+```js
+"generateMeetingTitle" : {
+        "description": "When the 'New Meeting' form is initializes, this function is called to generate a default title for the meeting. Should return a string with the meeting title",
+        "event" : function () {
+            return "Beratungstermin";
+        }
+    }
+```
+
 
 ## Channel attributes
 
