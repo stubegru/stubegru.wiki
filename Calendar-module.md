@@ -8,7 +8,7 @@ The special thing about this module is that there are two different frontends to
 In this frontend, creating a meeting and assigning it to a client happens in one step. Internally, the backend scripts for creating and assigning meetings are called one after the other.   
 To use this frontend the module must be included in the corresponding [view](https://github.com/stubegru/stubegru/wiki/Views) as follows
 
-``html
+```html
 <stubegruModule data-name="calendar/fullcalendar"></stubegruModule>
 <stubegruModule data-name="calendar/frontend_classic"></stubegruModule>
 ```
@@ -17,7 +17,7 @@ To use this frontend the module must be included in the corresponding [view](htt
 In this frontend, meetings are first created by advisors. In a second separate step, these meetings are assigned to clients by assistants. The assignment of a meeting can also be cancelled.   
 To use this frontend the module must be integrated in the corresponding [view](https://github.com/stubegru/stubegru/wiki/Views) as follows
 
-``html
+```html
 <stubegruModule data-name="calendar/fullcalendar"></stubegruModule>
 <stubegruModule data-name="calendar/frontend_two_stage"></stubegruModule>
 ```
