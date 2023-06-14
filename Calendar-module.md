@@ -22,6 +22,26 @@ To use this frontend the module must be integrated in the corresponding [view](h
 <stubegruModule data-name="calendar/frontend_two_stage"></stubegruModule>
 ```
 
+## Config Values
+The following [config values](https://github.com/stubegru/stubegru/wiki/The-%22custom%22-folder#configjson) can be used to customize the text snippets used for mail generation:
+
+| **config key**                  | **datatype** | **description**                                                                                                                                    | **default**                                                          |
+|---------------------------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| assignMeetingAdvisorMailText    | string       | **Body** of the mail sent to the assigned **advisor** when **assigned** a meeting. Html and Template Variables supported.                          | `assign_meeting_advisor_mail_template.html`                          |
+| assignMeetingAdvisorMailSubject | string       | **Subject** of the mail sent to the assigned **advisor** when **assigned** a meeting. Html and Template Variables supported.                       | "$INSTITUTION_NAME Termin vergeben am " . $meetingData["datePretty"] |
+| cancelMeetingAdvisorMailText    | string       | **Body** of the mail sent to the assigned **advisor** when **canceled** a meeting. Html and Template Variables supported.                          | `cancel_meeting_advisor_mail_template.html`                          |
+| cancelMeetingAdvisorMailSubject | string       | **Subject** of the mail sent to the assigned **advisor** when **canceled** a meeting. Html and Template Variables supported.                       | "$INSTITUTION_NAME Termin abgesagt am " . $meetingData["datePretty"] |
+| cancelMeetingClientMailText     | string       | **Body** of the mail sent to the assigned **clinet** when **canceled** a meeting. Html and Template Variables supported.                           | `cancel_meeting_client_mail_template.html`                           |
+| cancelMeetingClientMailSubject  | string       | **Subject** of the mail sent to the assigned **client** when **canceled** a meeting. Html and Template Variables supported.                        | "$INSTITUTION_NAME Termin abgesagt am " . $meetingData["datePretty"] |
+| icsDescriptionTemplate          | string       | Value of the filed **description** in the ics attachment. Plain text only, but Template Variables supported                                        | ""                                                                   |
+| censorMeetingClientData         | boolean      | Wether client's personal data (issue,mail,phone) is displayed for every user or only for the assigned advisor                                      | **true**                                                             |
+| roomTemplateAssignment          | object       | Object to connect room types (by room's channel) with corresponding mail templates. Selecting a room automatically selects a fitting mali template | **undefined**                                                        |
+
+#### Example for `roomTemplateAssignment`:
+```json
+{    "personally": 1,        "phone": 2,        "webmeeting": 3    }
+```
+> this means when selecting a room with channel **personally**, the mailtemplate with id **1** is auto-selected in the mailtemplate dropdown
 
 
 ## Channel attributes
