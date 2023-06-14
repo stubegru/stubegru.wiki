@@ -1,26 +1,27 @@
 # Calendar Module
-Das Kalendar Modul ist eins der umfangreichsten stubegru Module und implementiert verscheiden Workflows der Terminvergabe. Termine können erstellt und an Kunden vergeben werden. Das Modul umfasst ebenfalls die Verwaltung der Beratungsräume und Mailtemplates, die im Falle einer Terminvergabe automatisiert versendet werden. Auch das vormerken von Mailadressen für den [Feedbackfragebogen](https://github.com/stubegru/stubegru/wiki/Survey-Module) wird durch dieses Modul umgesetzt.
+The calendar module is one of the most comprehensive stubegru modules and implements various workflows of the meeting assignment. Meetings can be created and assigned to customers. The module also includes the management of consulting rooms and mail templates, which are sent automatically when an appointment is assigned. Also the marking of mail addresses for the [feedback questionnaire](https://github.com/stubegru/stubegru/wiki/Survey-Module) is implemented by this module.
 
-## Zwei Frontends
-Das besondere an diesem Modul ist, dass es zwei verschiedene Frontends gibt um mit Terminen zu interagieren. Beide Frontends verwenden das gleiche backend.
+## Two frontends
+The special thing about this module is that there are two different frontends to interact with meetings. Both frontends use the same backend.
 
 ### frontend_classic
-In diesem Frontend passiert das Erstellen eines Termins und das Vergeben an einen Kunden in einem Schritt. Intern werden dafür nacheinander die Backend Scripte zum Termin erstelln und vergeben aufgerufen.   
-Um dieses Frontend zu bentuzen muss das Modul folgendermaßen im entsprechenden [view](https://github.com/stubegru/stubegru/wiki/Views) eingebunden werden
+In this frontend, creating a meeting and assigning it to a client happens in one step. Internally, the backend scripts for creating and assigning meetings are called one after the other.   
+To use this frontend the module must be included in the corresponding [view](https://github.com/stubegru/stubegru/wiki/Views) as follows
 
-```html
+``html
 <stubegruModule data-name="calendar/fullcalendar"></stubegruModule>
 <stubegruModule data-name="calendar/frontend_classic"></stubegruModule>
 ```
 
 ### frontend_two_stage
-In diesem Frontend werden Termine zunächst von Beratenden erstellt. In einem zweiten gesonderten Schritt werden diese Termine durch Hilfskräfte an die Kunden vergeben. Die Vergabe eines Termins kann auch wieder rückgängig gemacht werden.   
-Um dieses Frontend zu bentuzen muss das Modul folgendermaßen im entsprechenden [view](https://github.com/stubegru/stubegru/wiki/Views) eingebunden werden
+In this frontend, meetings are first created by advisors. In a second separate step, these meetings are assigned to clients by assistants. The assignment of a meeting can also be cancelled.   
+To use this frontend the module must be integrated in the corresponding [view](https://github.com/stubegru/stubegru/wiki/Views) as follows
 
-```html
+``html
 <stubegruModule data-name="calendar/fullcalendar"></stubegruModule>
 <stubegruModule data-name="calendar/frontend_two_stage"></stubegruModule>
 ```
+
 
 
 ## Channel attributes
