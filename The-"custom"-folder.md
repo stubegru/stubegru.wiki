@@ -12,6 +12,9 @@ For some modules it is possible or necessary to create specific templates in the
 - [Monitoring Template](https://github.com/stubegru/stubegru/wiki/Monitoring-Module)
 - [Evaluation Templates](https://github.com/stubegru/stubegru/wiki/Evaluation-Module)
 
+### Mailtemplates
+Default stubegru mailtemplates will be serverd from `.html` files in the corresponding module's folder. If a mailtemplate can be overwritten/configured per institution, this should allways be done by an entry in the `custom/config.json`
+
 
 ## Config files
 There are three different configuration files.
