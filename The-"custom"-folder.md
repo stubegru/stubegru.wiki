@@ -60,3 +60,25 @@ $someValue = isset($constants["CUSTOM_CONFIG"]["valueId"]) ? $constants["CUSTOM_
 ```js
 const configvalue = stubegru.constants.CUSTOM_CONFIG.valueId || "defaultValue"
 ```
+
+
+## The custom_event_config.js
+
+Modules can trigger event hooks via this file. The custom_events module reads that configuration file and react ot the triggered events. Note that the `trigger` function returns a **Promise**.
+
+Trigger an event in javascript code:
+```js
+await stubegru.modules.customEvents.trigger("eventId",data);
+```
+
+Example configuration of a custom event:
+```js
+const customEventConfig={
+    generateMeetingTitle: {
+        description: "When the 'New Meeting' form is initializes, this function is called to generate a default title for the meeting. Should return a string with the meeting title",
+        event: function () {
+            return "Beratungstermin";
+        }
+    }
+}
+```
