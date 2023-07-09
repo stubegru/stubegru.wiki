@@ -12,23 +12,48 @@ For some modules it is possible or necessary to create specific templates in the
 - [Monitoring Template](https://github.com/stubegru/stubegru/wiki/Monitoring-Module)
 - [Evaluation Templates](https://github.com/stubegru/stubegru/wiki/Evaluation-Module)
 
-## config.json
+
+## Config files
+There are three different configuration files.
+
+1. **.htaccess** This file is not located in the custom folder, but in the projectroot directory. Here all server specific values are configured. All sensitive data like passwords or API keys should be configured in this file. More info: [Wiki article about htaccess](https://github.com/stubegru/stubegru/wiki/htaccess)
+
+2. **custom/config.json** This file contains all customizations of the software for an installation or an institution.
+
+3. **custom/custom_event_config.js** In this file user defined functions can be defined.
+
+
+## The config.json file
 
 In the `config.json` file further specific settings can be made. 
-> **Note:** All server specific settings should be set in the `.htaccess` file.
+> **Note:** The content of this file and all values are public accessable. All sensitiv or server specific settings should be set in the `.htaccess` file.
+
+There are some basic values that should be set in the config.json file. A lot of other settings can be done in this file. Read the corresponding module's wiki page to see the possible values.
 
 ```javascript
 {
-    //Cronjobs triggered by stubegru's cronjobhandler additionally to the cronjobs registered by the modules
-    "cronjob": [
-        "special_script_to_run_every_day.php" //Relative to custom/ path
-    ],
+    "applicationName": "Stubegru Test",
+    "institutionMailAddress": "stubegru@example.com",
+    "institutionName": "Stubegru Company",
+    "institutionMailPostfix": "Company Name<br>Company Address",
+    "adminMail": "admin@example.com",
+    "evaluationSurveyId": "1",
+    "favicon": "/assets/images/favicon.png",  
+}  
+```
 
-    //Assignment of the standard mail templates to the contact channels. If a room is selected, the mail template with the TemplateId assigned here is selected by default.
-    "roomTemplateAssignment": {
-        "personally": 1,
-        "phone": 2,
-        "webmeeting": 3
-    }
-}
+### Read a value from config.json in source code
+When reading a value from config.json in any script, make sure to test if this value was set. If unset, provide a default value or error handling.
+
+**PHP**
+```php
+$INCLUDED_IN_SCRIPT = true;
+require_once "$BASE_PATH/utils/constants.php";
+
+$someValue = isset($constants["CUSTOM_CONFIG"]["valueId"]) ? $constants["CUSTOM_CONFIG"]["valueId"] : "defaultValue";
+```
+
+**Javascript**
+```js
+const configvalue = stubegru.constants.CUSTOM_CONFIG.valueId || "defaultValue"
 ```
