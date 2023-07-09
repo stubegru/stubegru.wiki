@@ -28,6 +28,19 @@ Html files listed in the `html` property are automatically loaded and appended t
 Js files listed in the `js` property are automatically loaded **and executed**.
 Css files listed in the `css` property are automatically loaded and added to the page.
 
+### Cronjobs
+In the `cronjob` array some backend scripts can be defined that are automatically called every time stubegru's cronjob handler (modules/cronjob/cronjob.php) is triggered.
+
+You can also add custom cronjobs in the `custom/config.json` file:
+```js
+{
+    //Cronjobs triggered by stubegru's cronjobhandler additionally to the cronjobs registered by the modules
+    "cronjob": [
+        "special_script_to_run_every_day.php" //Relative to custom/ path
+    ]
+}
+```
+
 ## Order of loading modules | Dependencies
 Stubegru has an algorithm to load each module ([included in a view](Views)) at the right time.
 In the `module.json` blocking and non-blocking dependencies of a module can be specified.
