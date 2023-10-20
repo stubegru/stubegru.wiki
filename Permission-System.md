@@ -64,7 +64,7 @@ Nevertheless, permissions can also be checked in the frontend. When initializing
 
 ### View access
 Access for displaying a view can be configured by a `stubgegruAttribute` in the according view.
-> ℹ️ Make sure to use permissionRequests here (**not** permissions and **not** the keywords `user` or `anybody`)   
+> Make sure to use permissionRequests here (**not** permissions and **not** the keywords `user` or `anybody`)   
 > ⚠️ The view's (static) html template will **allways** be loaded from the server, even if the current user has **no access to view** the (dynamic) content of this view.
 
 ````html
