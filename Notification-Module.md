@@ -15,6 +15,11 @@ Additionally you have to configure which **emitters** send to which **types**. T
 
 To assign multiple types to an emitter, you can simply create multiple rows in the table with the same emitter.
 
+### Linking users and types
+Which user subscribes to which notification type can be set directly in the Stubegru software via the frontend. In the secondary menu there is the menu item "Benachrichtigungen konfigurieren".
+
+Notification subscriptions can also be set directly in the database. The table `notification_type_user` is relevant for this. Here a user (via its id) is linked to a notification **type** (not emitter). In the columns `mail` and `online` the corresponding notification type can be subscribed (set to 1) or canceled (set to 0). If the specific row for a user and a notification type is missing, this is evaluated as if the user had unsubscribed this notification.
+
 ### Roles
 Predefined roles can be created using the `roles` and `role_presets` tables. Each user account is assigned to a role. When a new user account is created, the notification subscriptions are set according to the configured role values. Each user can configure his notification subscriptions individually afterwards.
 
