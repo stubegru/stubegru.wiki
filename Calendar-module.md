@@ -91,3 +91,6 @@ function prettyChannelName($channel)
     return $channelDescriptions[$channel];
 }
 ```
+
+## Meeting Blocks
+<img width="3086" height="2183" alt="image" src="https://github.com/user-attachments/assets/5fa27fd2-cf62-4c2e-865a-91e292ba8cee" />
