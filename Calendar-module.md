@@ -93,5 +93,5 @@ function prettyChannelName($channel)
 ```
 
 ## Meeting Blocks
-<img width="3086" height="2183" alt="image" src="https://github.com/user-attachments/assets/15e57e41-9ec6-42ec-949b-0a9abe258369" />
+<img alt="image" src="https://github.com/user-attachments/assets/15e57e41-9ec6-42ec-949b-0a9abe258369" />
 
